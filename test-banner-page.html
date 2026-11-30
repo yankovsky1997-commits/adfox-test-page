@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Тестовая площадка AdFox</title>
+
+    <!-- Обязательно до вызова баннера: очередь вызовов Яндекса -->
+    <script>
+        window.yaContextCb = window.yaContextCb || [];
+    </script>
+    <!-- Библиотека, которая умеет исполнять код AdFox -->
+    <script src="https://yandex.ru/ads/system/context.js" async></script>
+
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            background: #f5f6f8;
+            color: #222;
+        }
+        .wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px 16px 48px;
+        }
+        h1 { font-size: 22px; margin: 0 0 8px; }
+        .hint { color: #666; font-size: 14px; margin: 0 0 16px; }
+        textarea {
+            width: 100%;
+            min-height: 220px;
+            padding: 12px;
+            font-family: ui-monospace, Consolas, "Courier New", monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            border: 1px solid #d0d4da;
+            border-radius: 10px;
+            resize: vertical;
+            background: #fff;
+        }
+        .actions { margin: 12px 0 8px; display: flex; gap: 10px; flex-wrap: wrap; }
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .primary { background: #4f6ef7; color: #fff; }
+        .primary:hover { background: #3d5ce0; }
+        .ghost { background: #e6e8ec; color: #333; }
+        .ghost:hover { background: #dbdee4; }
+
+        .status { font-size: 14px; min-height: 20px; margin: 0 0 20px; }
+        .status.ok   { color: #1a7f37; }
+        .status.err  { color: #c0392b; }
+
+        #banner-zone {
+            background: #fff;
+            border: 1px dashed #c3c8d0;
+            border-radius: 10px;
+            min-height: 90px;
+            padding: 10px;
+        }
+        .zone-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            margin: 0 0 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>Тестовая площадка AdFox</h1>
+    <p class="hint">Вставьте код баннера из интерфейса AdFox в поле ниже и нажмите «Показать баннер».</p>
+
+    <textarea id="code-input" spellcheck="false" placeholder="<!--AdFox START-->
+...
+Ya.adfoxCode.create({ ... })"></textarea>
+
+    <div class="actions">
+        <button class="primary" id="render-btn">Показать баннер</button>
+        <button class="ghost" id="clear-btn">Очистить</button>
+    </div>
+    <p class="status" id="status"></p>
+
+    <div id="banner-zone">
+        <p class="zone-label">Зона баннера</p>
+        <!-- сюда попадёт содержимое вставленного кода -->
+    </div>
+</div>
+
+<script>
+    var input   = document.getElementById('code-input');
+    var zone    = document.getElementById('banner-zone');
+    var status  = document.getElementById('status');
+    var lastContainerId = null;
+
+    function setStatus(text, type) {
+        status.textContent = text;
+        status.className = 'status' + (type ? ' ' + type : '');
+    }
+
+    function renderBanner() {
+        var code = input.value.trim();
+        if (!code) {
+            setStatus('Вставьте код баннера.', 'err');
+            return;
+        }
+
+        // Полностью чистим зону и снимаем флаг "занятости" контейнера
+        zone.querySelectorAll('.zone-label ~ *').forEach(function (n) { n.remove(); });
+
+        // Извлекаем containerId из вставленного кода, чтобы поймать ошибку,
+        // если контейнер не отрендерился
+        var m = code.match(/containerId\s*:\s*['"]([^'"]+)['"]/);
+        lastContainerId = m ? m[1] : null;
+
+        // Вставляем HTML. Скрипты внутри innerHTML не исполняются —
+        // поэтому переподнимем их вручную.
+        var sandbox = document.createElement('div');
+        sandbox.innerHTML = code;
+
+        sandbox.querySelectorAll('script').forEach(function (old) {
+            var fresh = document.createElement('script');
+            // Копируем атрибуты (type, src и т.д.)
+            Array.prototype.forEach.call(old.attributes, function (a) {
+                fresh.setAttribute(a.name, a.value);
+            });
+            if (old.src) {
+                fresh.src = old.src;
+            } else {
+                fresh.textContent = old.textContent;
+            }
+            old.replaceWith(fresh);
+        });
+
+        zone.appendChild(sandbox);
+
+        setStatus('Код применён. Если баннер не появился — проверьте консоль браузера (F12) и корректность кода в AdFox.', 'ok');
+
+        // Проверка через 2 секунды: появился ли контейнер с содержимым
+        if (lastContainerId) {
+            setTimeout(function () {
+                var el = document.getElementById(lastContainerId);
+                if (el && el.children.length === 0) {
+                    setStatus('Контейнер "' + lastContainerId + '" пока пуст. Проверьте ownerId/p1/p2/pfc/pfb в AdFox и, что загрузка context.js не заблокирована блокировщиком рекламы.', 'err');
+                }
+            }, 2000);
+        }
+    }
+
+    document.getElementById('render-btn').addEventListener('click', renderBanner);
+    document.getElementById('clear-btn').addEventListener('click', function () {
+        input.value = '';
+        zone.querySelectorAll('.zone-label ~ *').forEach(function (n) { n.remove(); });
+        status.textContent = '';
+        status.className = 'status';
+    });
+
+    // Ctrl+Enter в поле — тоже показать
+    input.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') renderBanner();
+    });
+</script>
+</body>
+</html>
