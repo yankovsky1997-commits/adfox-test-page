@@ -1,178 +1,139 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Шапка сайта</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+  .site-header {
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    font-family: Arial, Helvetica, sans-serif;
+  }
 
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-    }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
 
-    /* ===== Шапка ===== */
-    .site-header {
-      background-color: #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-      padding: 14px 0;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+  .logo {
+    font-weight: 700;
+    font-size: 24px;
+    color: #1a1a1a;
+    text-decoration: none;
+  }
 
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
+  .logo span {
+    color: #0056b3;
+  }
 
-    .logo {
-      font-weight: 700;
-      font-size: 24px;
-      color: #1a1a1a;
-      text-decoration: none;
-    }
+  .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 26px;
+  }
 
-    .logo span {
-      color: #0056b3;
-    }
+  .nav-list a {
+    color: #333333;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.2s;
+  }
 
-    .nav-list {
-      list-style: none;
-      display: flex;
-      gap: 26px;
-    }
+  .nav-list a:hover,
+  .nav-list a.active {
+    color: #0056b3;
+  }
 
-    .nav-list a {
-      color: #333333;
-      text-decoration: none;
-      font-size: 16px;
-      transition: color 0.2s;
-    }
+  .cta-button {
+    padding: 10px 22px;
+    background-color: #0056b3;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.2s;
+  }
 
-    .nav-list a:hover,
-    .nav-list a.active {
-      color: #0056b3;
-    }
+  .cta-button:hover {
+    background-color: #004494;
+  }
 
-    .cta-button {
-      padding: 10px 22px;
-      background-color: #0056b3;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 15px;
-      transition: background-color 0.2s;
-    }
+  .burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+  }
 
-    .cta-button:hover {
-      background-color: #004494;
-    }
+  .burger span {
+    width: 24px;
+    height: 2px;
+    background-color: #1a1a1a;
+    border-radius: 2px;
+  }
 
-    /* ===== Бургер (мобильное меню) ===== */
+  @media (max-width: 768px) {
     .burger {
+      display: flex;
+    }
+    .main-nav {
       display: none;
+      width: 100%;
+      order: 3;
+    }
+    .main-nav.open {
+      display: block;
+    }
+    .nav-list {
       flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 6px;
+      gap: 14px;
+      padding: 16px 0 6px;
     }
-
-    .burger span {
-      width: 24px;
-      height: 2px;
-      background-color: #1a1a1a;
-      border-radius: 2px;
+    .header-inner {
+      flex-wrap: wrap;
     }
+  }
+</style>
 
-    /* ===== Адаптив ===== */
-    @media (max-width: 768px) {
-      .burger {
-        display: flex;
-      }
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="logo">My<span>Brand</span></a>
 
-      .main-nav {
-        display: none;
-        width: 100%;
-        order: 3;
-      }
+    <nav class="main-nav" id="mainNav">
+      <ul class="nav-list">
+        <li><a href="/" class="active">Главная</a></li>
+        <li><a href="/about">О нас</a></li>
+        <li><a href="/services">Услуги</a></li>
+        <li><a href="/contacts">Контакты</a></li>
+      </ul>
+    </nav>
 
-      .main-nav.open {
-        display: block;
-      }
+    <button class="cta-button">Связаться</button>
 
-      .nav-list {
-        flex-direction: column;
-        gap: 14px;
-        padding: 16px 0 6px;
-      }
+    <button class="burger" id="burgerBtn" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
 
-      .header-inner {
-        flex-wrap: wrap;
-        justify-content: space-between;
-      }
-
-      .cta-button {
-        margin-left: auto;
-      }
-
-      .burger ~ .cta-button {
-        margin-left: 0;
-      }
+<script>
+  (function () {
+    var btn = document.getElementById('burgerBtn');
+    var nav = document.getElementById('mainNav');
+    if (btn && nav) {
+      btn.addEventListener('click', function () {
+        nav.classList.toggle('open');
+      });
     }
-  </style>
-</head>
-<body>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a href="/" class="logo">My<span>Brand</span></a>
-
-      <nav class="main-nav" id="mainNav">
-        <ul class="nav-list">
-          <li><a href="/" class="active">Главная</a></li>
-          <li><a href="/about">О нас</a></li>
-          <li><a href="/services">Услуги</a></li>
-          <li><a href="/contacts">Контакты</a></li>
-        </ul>
-      </nav>
-
-      <button class="cta-button">Связаться</button>
-
-      <button class="burger" id="burgerBtn" aria-label="Меню">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  <!-- Демонстрационный контент, чтобы было видно закрепление шапки -->
-  <main style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
-    <h1>Демонстрационная страница</h1>
-    <p style="margin-top: 16px; line-height: 1.6;">
-      Прокрутите страницу вниз — шапка останется закреплённой сверху,
-      потому что у неё задано <code>position: sticky</code>.
-    </p>
-    <div style="height: 1500px;"></div>
-  </main>
-
-  <script>
-    // Переключение мобильного меню
-    document.getElementById('burgerBtn').addEventListener('click', function () {
-      document.getElementById('mainNav').classList.toggle('open');
-    });
-  </script>
-
-</body>
-</html>
+  })();
+</script>
