@@ -73,6 +73,18 @@
     </style>
 </head>
 <body>
+
+    <!-- Шапка сайта (динамическая) -->
+    <div id="header-placeholder"></div>
+
+      <script>
+        fetch('header.html')
+          .then(function (r) { return r.text(); })
+          .then(function (html) {
+            document.getElementById('header-placeholder').innerHTML = html;
+          });
+      </script>
+    
 <div class="wrap">
     <h1>Тестовая площадка AdFox</h1>
     <p class="hint">Вставьте код баннера из интерфейса AdFox в поле ниже и нажмите «Показать баннер».</p>
