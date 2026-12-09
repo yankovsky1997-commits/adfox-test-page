@@ -33,6 +33,18 @@
 </head>
   
 <body>
+
+          <!-- Шапка сайта (динамическая) -->
+    <div id="header-placeholder"></div>
+
+      <script>
+        fetch('header.html')
+          .then(function (r) { return r.text(); })
+          .then(function (html) {
+            document.getElementById('header-placeholder').innerHTML = html;
+          });
+      </script>
+      
       <h1>Кодировщик чисел ↔️ Adfox-строки</h1>
       <div class="tabs">
         <div class="tab active" onclick="switchTab(0)">Число → Код</div>
