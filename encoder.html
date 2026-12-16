@@ -5,7 +5,7 @@
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Кодировщик Adfox</title>
       <style>
-        body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; background: #f7f7f9; color: #222; }
+        body { font-family: system-ui, sans-serif; margin: 0; background: #f7f7f9; color: #222;}
         h1 { font-size: 1.4em; }
         textarea { width: 100%; height: 160px; box-sizing: border-box; font-family: monospace; font-size: 14px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
         button { margin: 12px 0; padding: 10px 24px; font-size: 15px; border: none; border-radius: 6px; background: #4a3; color: #fff; cursor: pointer; }
@@ -14,6 +14,7 @@
         .tab { padding: 8px 20px; border: 1px solid #ccc; border-radius: 6px 6px 0 0; background: #eaeaea; cursor: pointer; user-select: none; }
         .tab.active { background: #fff; border-bottom: none; font-weight: bold; }
         pre { white-space: pre-wrap; word-break: break-word; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 12px; font-family: monospace; font-size: 14px; min-height: 60px; }
+        .container { max-width: 720px; margin: 40px auto 0; padding: 0 20px; }
       </style>
 
             <!-- Yandex.Metrika counter -->
@@ -44,7 +45,8 @@
             document.getElementById('header-placeholder').innerHTML = html;
           });
       </script>
-      
+
+      <div id="container">
       <h1>Кодировщик чисел ↔️ Adfox-строки</h1>
       <div class="tabs">
         <div class="tab active" onclick="switchTab(0)">Число → Код</div>
@@ -128,5 +130,6 @@
         document.querySelectorAll(".tab")[1].classList.toggle("active", i === 1);
       }
       </script>
+      </div>
       </body>
 </html>
